@@ -6,6 +6,9 @@ import {MainLayout} from './components/MainLayout/MainLayout';
 import {WorkTypes} from './pages/WorkTypes/WorkTypes';
 import {LogRecords} from './pages/LogRecords/LogRecords';
 
+import {ToastContainer} from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+
 const App: React.FC = () => {
   return (
     <BrowserRouter>
@@ -15,6 +18,7 @@ const App: React.FC = () => {
           <Route path="/work-types" element={<WorkTypes />} />
         </Routes>
       </MainLayout>
+      <ToastContainer position="top-right" autoClose={3000} theme="colored" />
     </BrowserRouter>
   );
 };

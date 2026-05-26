@@ -1,0 +1,40 @@
+.wrapper {
+  font-family: sans-serif;
+  padding: 4px;
+}
+
+.title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.buttonsWrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.button {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  transition: background-color 0.2s;
+}
+
+.regular {
+  background-color: #e0e0e0;
+  color: #333;
+  &:hover {background-color: #d5d5d5;}
+
+  &:last-child {
+    background-color: #e74c3c;
+    color: white;
+    &:hover {background-color: #c0392b;}
+  }
+}
