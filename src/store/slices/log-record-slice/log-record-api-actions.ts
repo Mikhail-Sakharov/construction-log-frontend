@@ -36,3 +36,16 @@ export const updateLogRecord = createAsyncThunk<
     return data;
   }
 );
+
+export const deleteLogRecord = createAsyncThunk<
+  number,
+  number,
+  ThunkConfig
+>(
+  'logRecords/delete',
+  async (id, {extra: api}) => {
+    await api.delete(`${ApiRoute.LogRecord.ALL}/${id}`);
+
+    return id;
+  }
+);

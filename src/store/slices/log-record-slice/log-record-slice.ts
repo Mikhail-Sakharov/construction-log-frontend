@@ -2,7 +2,7 @@ import {createSlice} from '@reduxjs/toolkit';
 
 import type {LogRecord} from '../../../types/types';
 
-import {fetchLogRecords, updateLogRecord} from './log-record-api-actions';
+import {deleteLogRecord, fetchLogRecords, updateLogRecord} from './log-record-api-actions';
 
 interface LogRecordState {
   items: LogRecord[];
@@ -46,6 +46,10 @@ export const logRecordsSlice = createSlice({
         if (index !== -1) {
           state.items[index] = action.payload; 
         }
+      })
+      .addCase(deleteLogRecord.fulfilled, (state, action) => {
+        state.items = state.items.filter((item) => item.id !== action.payload);
+        state.allPeriodItems = state.allPeriodItems.filter((item) => item.id !== action.payload);
       });
   },
 });

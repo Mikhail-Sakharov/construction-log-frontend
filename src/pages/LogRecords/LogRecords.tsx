@@ -1,7 +1,8 @@
 import {useEffect, useState} from 'react';
+import {toast} from 'react-toastify';
 
 import {useAppDispatch, useAppSelector} from '../../store/hooks/hooks';
-import {fetchLogRecords} from '../../store/slices/log-record-slice/log-record-api-actions';
+import {deleteLogRecord, fetchLogRecords} from '../../store/slices/log-record-slice/log-record-api-actions';
 import {fetchWorkTypes} from '../../store/slices/work-type-slice/work-type-api-actions';
 import {getAllLogRecordsForCalendar, getLogRecords} from '../../store/slices/log-record-slice/selectors';
 import {getWorkTypes} from '../../store/slices/work-type-slice/selectors';
@@ -10,6 +11,8 @@ import {RecordModal} from '../../components/RecordModal/RecordModal';
 import {Calendar} from '../../components/Calendar/Calendar';
 
 import type {LogRecord} from '../../types/types';
+
+import {showMessage} from '../../utils/show-message';
 
 import styles from './LogRecords.module.scss';
 
@@ -72,7 +75,23 @@ export const LogRecords: React.FC = () => {
   };
 
   const handleDeleteButtonClick = (id: number) => {
-    console.log(id);
+    showMessage({
+      title: 'Вы уверены, что хотите удалить эту запись?',
+      warning: true,
+      buttons: [
+        {
+          caption: 'Нет',
+          handler: () => console.log('Отмена удаления')
+        },
+        {
+          caption: 'Да',
+          handler: () => {
+            dispatch(deleteLogRecord(id));
+            toast.success('Запись успешно удалена');
+          }
+        }
+      ]
+    });
   };
 
   const handleCloseModal = () => {
