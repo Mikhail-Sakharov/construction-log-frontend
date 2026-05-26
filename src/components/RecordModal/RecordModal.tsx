@@ -17,20 +17,18 @@ interface RecordModalProps {
 export const RecordModal: React.FC<RecordModalProps> = ({workTypes, editRecord, onClose}) => {
   const dispatch = useAppDispatch();
 
-  const [date, setDate] = useState('');
-  const [workTypeId, setWorkTypeId] = useState('');
-  const [volume, setVolume] = useState('');
-  const [workerName, setWorkerName] = useState('');
-
-  useEffect(() => {
-    if (editRecord) {
-      const formattedDate = editRecord.date.split('T')[0];
-      setDate(formattedDate);
-      setWorkTypeId(String(editRecord.workTypeId));
-      setVolume(String(editRecord.volume));
-      setWorkerName(editRecord.workerName);
-    }
-  }, [editRecord]);
+  const [date, setDate] = useState(() => 
+    editRecord ? editRecord.date.split('T')[0] : ''
+  );
+  const [workTypeId, setWorkTypeId] = useState(
+    editRecord ? String(editRecord.workTypeId) : ''
+  );
+  const [volume, setVolume] = useState(
+    editRecord ? String(editRecord.volume) : ''
+  );
+  const [workerName, setWorkerName] = useState(
+    editRecord ? editRecord.workerName : ''
+  );
 
   useEffect(() => {
     dispatch(fetchWorkTypes());

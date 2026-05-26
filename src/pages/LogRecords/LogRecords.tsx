@@ -35,7 +35,9 @@ export const LogRecords: React.FC = () => {
     setIsModalOpen(true);
   };
 
-  const handleDeleteButtonClick = (id: number) => {};
+  const handleDeleteButtonClick = (id: number) => {
+    console.log(id);
+  };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
