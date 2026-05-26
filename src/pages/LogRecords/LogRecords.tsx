@@ -3,7 +3,7 @@ import {useEffect, useState} from 'react';
 import {useAppDispatch, useAppSelector} from '../../store/hooks/hooks';
 import {fetchLogRecords} from '../../store/slices/log-record-slice/log-record-api-actions';
 import {fetchWorkTypes} from '../../store/slices/work-type-slice/work-type-api-actions';
-import {getLogRecords} from '../../store/slices/log-record-slice/selectors';
+import {getAllLogRecordsForCalendar, getLogRecords} from '../../store/slices/log-record-slice/selectors';
 import {getWorkTypes} from '../../store/slices/work-type-slice/selectors';
 
 import {RecordModal} from '../../components/RecordModal/RecordModal';
@@ -17,6 +17,7 @@ export const LogRecords: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const {items, isLoading, error} = useAppSelector(getLogRecords);
+  const allRecordsForCalendar = useAppSelector(getAllLogRecordsForCalendar);
   const {items: workTypes} = useAppSelector(getWorkTypes);
 
   // Состояния для управления модальным окном
@@ -139,7 +140,7 @@ export const LogRecords: React.FC = () => {
       {/* Правая секция: Календарь */}
       <section className={styles.calendarSection}>
         <Calendar 
-          records={items} 
+          records={allRecordsForCalendar} 
           selectedDateFilter={selectedDateFilter} 
           onFilterChange={setSelectedDateFilter} 
         />

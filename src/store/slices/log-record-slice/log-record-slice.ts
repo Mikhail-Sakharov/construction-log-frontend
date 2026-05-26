@@ -6,12 +6,14 @@ import {fetchLogRecords, updateLogRecord} from './log-record-api-actions';
 
 interface LogRecordState {
   items: LogRecord[];
+  allPeriodItems: LogRecord[];
   isLoading: boolean;
   error: string | null;
 }
 
 const initialState: LogRecordState = {
   items: [],
+  allPeriodItems: [],
   isLoading: false,
   error: null,
 };
@@ -29,6 +31,11 @@ export const logRecordsSlice = createSlice({
       .addCase(fetchLogRecords.fulfilled, (state, action) => {
         state.isLoading = false;
         state.items = action.payload;
+
+        // Сохраняем массив всех записей (для того, чтобы не пропадали точки в календаре)
+        if (!action.meta.arg || (!action.meta.arg.startDate && !action.meta.arg.endDate)) {
+          state.allPeriodItems = action.payload;
+        }
       })
       .addCase(fetchLogRecords.rejected, (state, action) => {
         state.isLoading = false;
