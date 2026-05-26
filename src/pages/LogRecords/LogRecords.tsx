@@ -1,8 +1,13 @@
-import {useEffect} from 'react';
+import {useEffect, useState} from 'react';
 
 import {useAppDispatch, useAppSelector} from '../../store/hooks/hooks';
 import {fetchLogRecords} from '../../store/slices/log-record-slice/log-record-api-actions';
 import {getLogRecords} from '../../store/slices/log-record-slice/selectors';
+import {getWorkTypes} from '../../store/slices/work-type-slice/selectors';
+
+import {RecordModal} from '../../components/RecordModal/RecordModal';
+
+import type {LogRecord} from '../../types/types';
 
 import styles from './LogRecords.module.scss';
 
@@ -10,19 +15,44 @@ export const LogRecords: React.FC = () => {
   const dispatch = useAppDispatch();
 
   const {items, isLoading, error} = useAppSelector(getLogRecords);
+  const {items: workTypes} = useAppSelector(getWorkTypes);
+
+  // Состояния для управления модальным окном
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedRecord, setSelectedRecord] = useState<LogRecord | null>(null);
 
   useEffect(() => {
     dispatch(fetchLogRecords());
   }, [dispatch]);
 
-  const handleEditButtonClick = (id: number) => {};
+  const handleAddButtonClick = () => {
+    setSelectedRecord(null);
+    setIsModalOpen(true);
+  };
+
+  const handleEditButtonClick = (record: LogRecord) => {
+    setSelectedRecord(record);
+    setIsModalOpen(true);
+  };
 
   const handleDeleteButtonClick = (id: number) => {};
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedRecord(null);
+  };
 
   return (
     <div className={styles.pageWrapper}>
       {/* Левая секция: Журнал */}
       <section className={styles.journalSection}>
+        <div className={styles.topBar}>
+          <h2>Записи журнала</h2>
+          <button className={styles.btnPrimary} onClick={handleAddButtonClick}>
+            ➕ Добавить запись
+          </button>
+        </div>
+
         {isLoading && <div className={styles.statusText}>⏳ Загрузка записей журнала...</div>}
         {error && <div className={styles.statusText} style={{color: 'red'}}>❌ Ошибка: {error}</div>}
 
@@ -52,7 +82,7 @@ export const LogRecords: React.FC = () => {
                     <td>{record.workType.unit}</td>
                     <td>{record.workerName}</td>
                     <td className={styles.actions}>
-                      <button className={styles.btnEdit} onClick={() => handleEditButtonClick(record.id)}>
+                      <button className={styles.btnEdit} onClick={() => handleEditButtonClick(record)}>
                         ✏️
                       </button>
                       <button className={styles.btnDelete} onClick={() => handleDeleteButtonClick(record.id)}>
@@ -71,6 +101,15 @@ export const LogRecords: React.FC = () => {
       <section className={styles.calendarSection}>
         <h2>Календарь</h2>
       </section>
+
+      {/* Универсальное модальное окно */}
+      {isModalOpen && (
+        <RecordModal
+          workTypes={workTypes}
+          editRecord={selectedRecord}
+          onClose={handleCloseModal}
+        />
+      )}
     </div>
   );
 };

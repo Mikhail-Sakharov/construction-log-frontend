@@ -2,7 +2,7 @@ import {createSlice} from '@reduxjs/toolkit';
 
 import type {LogRecord} from '../../../types/types';
 
-import {fetchLogRecords} from './log-record-api-actions';
+import {fetchLogRecords, updateLogRecord} from './log-record-api-actions';
 
 interface LogRecordState {
   items: LogRecord[];
@@ -33,6 +33,12 @@ export const logRecordsSlice = createSlice({
       .addCase(fetchLogRecords.rejected, (state, action) => {
         state.isLoading = false;
         state.error = action.payload as string;
+      })
+      .addCase(updateLogRecord.fulfilled, (state, action) => {
+        const index = state.items.findIndex((item) => item.id === action.payload.id);
+        if (index !== -1) {
+          state.items[index] = action.payload; 
+        }
       });
   },
 });

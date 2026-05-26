@@ -6,4 +6,4 @@ export const createAPI = () => {
   });
 
   return api;
-}
+};
