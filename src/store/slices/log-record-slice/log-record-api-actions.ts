@@ -4,12 +4,12 @@ import type {ThunkConfig} from '../..';
 
 import {ApiRoute} from '../../../constants/api-route';
 
-import type {CreateLogRecordDto, LogRecord} from '../../../types/types';
+import type {CreateLogRecordDto, LogRecord, LogRecordQuery} from '../../../types/types';
 
-export const fetchLogRecords = createAsyncThunk<LogRecord[], void, ThunkConfig>(
+export const fetchLogRecords = createAsyncThunk<LogRecord[], LogRecordQuery | undefined, ThunkConfig>(
   'logRecords/fetchAll',
-  async (_args, {extra: api}) => {
-    const {data} = await api.get<LogRecord[]>(ApiRoute.LogRecord.ALL);
+  async (query, {extra: api}) => {
+    const {data} = await api.get<LogRecord[]>(ApiRoute.LogRecord.ALL, {params: query});
 
     return data;
   }

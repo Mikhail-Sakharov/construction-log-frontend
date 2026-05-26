@@ -2,10 +2,12 @@ import {useEffect, useState} from 'react';
 
 import {useAppDispatch, useAppSelector} from '../../store/hooks/hooks';
 import {fetchLogRecords} from '../../store/slices/log-record-slice/log-record-api-actions';
+import {fetchWorkTypes} from '../../store/slices/work-type-slice/work-type-api-actions';
 import {getLogRecords} from '../../store/slices/log-record-slice/selectors';
 import {getWorkTypes} from '../../store/slices/work-type-slice/selectors';
 
 import {RecordModal} from '../../components/RecordModal/RecordModal';
+import {Calendar} from '../../components/Calendar/Calendar';
 
 import type {LogRecord} from '../../types/types';
 
@@ -21,6 +23,9 @@ export const LogRecords: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<LogRecord | null>(null);
 
+  // Фильтр по дате
+  const [selectedDateFilter, setSelectedDateFilter] = useState<string | null>(null);
+
   // Направление сортировки
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
@@ -29,6 +34,23 @@ export const LogRecords: React.FC = () => {
     const dateB = new Date(b.date).getTime();
     return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
   });
+
+  useEffect(() => {
+    const query: { startDate?: string; endDate?: string } = {};
+
+    if (selectedDateFilter) {
+      const start = new Date(selectedDateFilter);
+      start.setHours(0, 0, 0, 0);
+      const end = new Date(selectedDateFilter);
+      end.setHours(23, 59, 59, 999);
+
+      query.startDate = start.toISOString();
+      query.endDate = end.toISOString();
+    }
+
+    dispatch(fetchLogRecords(query));
+    dispatch(fetchWorkTypes());
+  }, [dispatch, selectedDateFilter]);
 
   useEffect(() => {
     dispatch(fetchLogRecords());
@@ -116,7 +138,11 @@ export const LogRecords: React.FC = () => {
 
       {/* Правая секция: Календарь */}
       <section className={styles.calendarSection}>
-        <h2>Календарь</h2>
+        <Calendar 
+          records={items} 
+          selectedDateFilter={selectedDateFilter} 
+          onFilterChange={setSelectedDateFilter} 
+        />
       </section>
 
       {/* Универсальное модальное окно */}
