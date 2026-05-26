@@ -34,6 +34,21 @@ export const RecordModal: React.FC<RecordModalProps> = ({workTypes, editRecord, 
     dispatch(fetchWorkTypes());
   }, [dispatch]);
 
+  // Закрытие по ESC
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [onClose]);
+
   const selectedWorkType = workTypes.find(t => t.id === Number(workTypeId));
   const isEditMode = Boolean(editRecord);
 
@@ -63,8 +78,15 @@ export const RecordModal: React.FC<RecordModalProps> = ({workTypes, editRecord, 
     onClose();
   };
 
+  // Закрытие по оверлею
+  const handleOverlayClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === e.currentTarget) {
+      onClose();
+    }
+  };
+
   return (
-    <div className={styles.modalOverlay}>
+    <div className={styles.modalOverlay} onClick={handleOverlayClick}>
       <div className={styles.modalContent}>
         <h3>{isEditMode ? 'Редактирование записи' : 'Новая запись в журнал'}</h3>
         <form onSubmit={handleSubmit}>
