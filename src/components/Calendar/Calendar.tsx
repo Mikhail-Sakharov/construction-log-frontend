@@ -10,7 +10,7 @@ interface CalendarProps {
   onFilterChange: (dateStr: string | null) => void;
 }
 
-export const Calendar: React.FC<CalendarProps> = ({ records, selectedDateFilter, onFilterChange }) => {
+export const Calendar: React.FC<CalendarProps> = ({records, selectedDateFilter, onFilterChange}) => {
   const [currentDate, setCurrentDate] = useState(new Date());
 
   const weekDays = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
@@ -47,7 +47,7 @@ export const Calendar: React.FC<CalendarProps> = ({ records, selectedDateFilter,
         {/* Шапка календаря */}
         <div className={styles.calendarHeader}>
           <h4>
-            {currentDate.toLocaleString('ru-RU', { month: 'long', year: 'numeric' })}
+            {currentDate.toLocaleString('ru-RU', {month: 'long', year: 'numeric'})}
           </h4>
           <div>
             <button onClick={handlePrevMonth}>◀</button>
