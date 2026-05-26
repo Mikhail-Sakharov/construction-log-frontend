@@ -18,5 +18,12 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
     },
+    rules: {
+      'no-unused-vars': 'warn',
+      '@typescript-eslint/no-explicit-any': 'error',
+      'prefer-const': 'error',
+      'semi': ['error', 'always'],
+      'object-curly-spacing': ['error', 'never'],
+    }
   },
 ])
