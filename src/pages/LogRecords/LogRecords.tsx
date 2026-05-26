@@ -21,9 +21,22 @@ export const LogRecords: React.FC = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedRecord, setSelectedRecord] = useState<LogRecord | null>(null);
 
+  // Направление сортировки
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
+  const sortedRecords = [...items].sort((a, b) => {
+    const dateA = new Date(a.date).getTime();
+    const dateB = new Date(b.date).getTime();
+    return sortOrder === 'asc' ? dateA - dateB : dateB - dateA;
+  });
+
   useEffect(() => {
     dispatch(fetchLogRecords());
   }, [dispatch]);
+
+  const toggleSortOrder = () => {
+    setSortOrder((prev) => (prev === 'asc' ? 'desc' : 'asc'));
+  };
 
   const handleAddButtonClick = () => {
     setSelectedRecord(null);
@@ -62,7 +75,9 @@ export const LogRecords: React.FC = () => {
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>Дата</th>
+                <th onClick={toggleSortOrder} className={styles.sortableHeader}>
+                  Дата {sortOrder === 'asc' ? '▲' : '▼'}
+                </th>
                 <th>Вид работ</th>
                 <th>Объём</th>
                 <th>Ед. изм.</th>
@@ -76,7 +91,7 @@ export const LogRecords: React.FC = () => {
                   <td colSpan={6} className={styles.statusText}>Записи отсутствуют</td>
                 </tr>
               ) : (
-                items.map((record) => (
+                sortedRecords.map((record) => (
                   <tr key={record.id}>
                     <td>{new Date(record.date).toLocaleDateString('ru-RU')}</td>
                     <td>{record.workType.name}</td>

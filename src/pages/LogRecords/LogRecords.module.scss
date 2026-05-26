@@ -37,6 +37,16 @@
     background-color: #f8f9fa;
     color: #495057;
     font-weight: 600;
+
+    &.sortableHeader {
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.2s;
+
+      &:hover {
+        background-color: #e9ecef !important;
+      }
+    }
   }
 
   tr:hover {
